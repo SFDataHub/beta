@@ -1,9 +1,25 @@
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
+// vite.config.ts
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
 
-// WICHTIG: relative Assets, damit /preview/ funktioniert
+// Hinweis für GitHub Pages:
+// - Repo "SFDataHub/test"  -> base: "/test/"
+// - Repo "SFDataHub/beta"  -> base: "/beta/"
+// - Repo "sfdatahub.github.io" (User/Org Page, Root) -> base: "/"
+
 export default defineConfig({
   plugins: [react()],
-  base: './',
-  build: { outDir: 'dist' }
-})
+  publicDir: "public",
+  base: "/test/",
+  build: {
+    outDir: "dist",
+    emptyOutDir: true
+  },
+  server: {
+    port: 5173,
+    open: false
+  },
+  preview: {
+    port: 4173
+  }
+});

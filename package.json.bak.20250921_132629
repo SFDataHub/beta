@@ -1,8 +1,0 @@
-﻿{
-    "value":  "D:\\SFDataHub\\sfdatahub.github.io\\frontend\\package.json",
-    "scripts":  {
-                    "preview":  "vite preview",
-                    "build":  "tsc -b \u0026\u0026 vite build",
-                    "dev":  "vite"
-                }
-}
